@@ -77,6 +77,9 @@ API 키는 이 폴더의 `.env` 파일에 `ANTHROPIC_API_KEY=발급받은_API_�
 | `14_retry.py` | `add_node(retry_policy=RetryPolicy(...))`로 실패한 노드만 다시 실행. `retry_on`으로 재시도할 예외 지정 |
 | `15_history.py` | `get_state_history`로 과거 체크포인트 조회. 그 지점부터 다시 실행하거나 `update_state`로 값을 고쳐 실행 |
 | `16_send.py` | `Send`로 실행 중에 정해지는 개수만큼 같은 노드를 병렬 실행(동적 fan-out). 08과 같은 구조를 노드 하나로 |
+| `17_context.py` | `context_schema`와 `runtime.context`. API 주소·담당자처럼 실행 중 바뀌지 않는 설정을 State 밖에서 노드에 전달 |
+| `18_sqlite_checkpoint.py` | `SqliteSaver`로 체크포인트를 파일에 저장. 프로세스를 다시 시작해도 `interrupt`에서 멈춘 자리를 재개. `InMemorySaver`와 비교 |
+| `19_custom_stream.py` | `get_stream_writer()`로 노드 실행 중 이벤트를 내보내고 `stream_mode="custom"`으로 받기. `runtime.emit()`에 대응 |
 
 ```powershell
 uv run python src/refund_agent/langgraph_basics/01_sequence.py
