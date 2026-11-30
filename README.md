@@ -24,7 +24,7 @@ API 키는 이 폴더의 `.env` 파일에 `ANTHROPIC_API_KEY=발급받은_API_�
 | 경로 | 내용 |
 |---|---|
 | `src/refund_agent/` | Agent 소스 (아래 "코드를 읽는 순서"의 파일) |
-| `src/refund_agent/langgraph_basics/` | LangGraph 문법 기초 예제 01~16 (아래 "LangGraph 기초 예제") |
+| `src/refund_agent/langgraph_basics/` | LangGraph 문법 기초 예제 01~20 (아래 "LangGraph 기초 예제") |
 | `tests/` | 고정 응답 기반 테스트 |
 | `docs/` | `LESSON.md` 수업 진행, `WORKFLOW.md` 흐름도, `VALIDATION.md` 검증 기록 |
 | `pyproject.toml`, `uv.lock` | 의존성 선언과 고정 버전 |
@@ -80,6 +80,7 @@ API 키는 이 폴더의 `.env` 파일에 `ANTHROPIC_API_KEY=발급받은_API_�
 | `17_context.py` | `context_schema`와 `runtime.context`. API 주소·담당자처럼 실행 중 바뀌지 않는 설정을 State 밖에서 노드에 전달 |
 | `18_sqlite_checkpoint.py` | `SqliteSaver`로 체크포인트를 파일에 저장. 프로세스를 다시 시작해도 `interrupt`에서 멈춘 자리를 재개. `InMemorySaver`와 비교 |
 | `19_custom_stream.py` | `get_stream_writer()`로 노드 실행 중 이벤트를 내보내고 `stream_mode="custom"`으로 받기. `runtime.emit()`에 대응 |
+| `20_input_output_schema.py` | `input_schema`·`output_schema`로 입력·출력·내부 State 분리. 스키마들이 공유하는 채널, 노드는 매개변수 타입에 선언된 키만 읽는다 |
 
 ```powershell
 uv run python src/refund_agent/langgraph_basics/01_sequence.py
