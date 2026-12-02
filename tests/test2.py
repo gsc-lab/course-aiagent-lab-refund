@@ -9,8 +9,8 @@ from dataclasses import dataclass, field
 
 @dataclass
 class State:
-    log: Annotated[list[str], operator.add] = field(default_factory=lambda: [])
-    keyword:list[str] = field(default_factory=lambda: ["python", "ai", "java"])  
+    log: Annotated[list[str], operator.add] 
+    keyword:list[str] 
     #input_msg:str = "hello"
     
 @dataclass
@@ -36,5 +36,5 @@ g = builder.compile(checkpointer=InMemorySaver())
 config = {"configurable": {"thread_id": "demo"}}
 
 # 1차: 세 노드가 같은 슈퍼스텝에서 각각 interrupt → __interrupt__에 3개가 온다.
-result = g.invoke(State(), config, context=Context(), input=MyInputSchema())
+result = g.invoke(State, config, context=Context(), input=MyInputSchema())
 print(result)
